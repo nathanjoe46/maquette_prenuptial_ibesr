@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direction Générale - Dashboard</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="main-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">IBESR</div>
+                    <div class="sidebar-title">
+                        <h2>IBESR</h2>
+                        <p>Direction Générale</p>
+                    </div>
+                </div>
+                
+                <div class="user-info">
+                    <div class="user-avatar">PM</div>
+                    <div class="user-details">
+                        <h3>Dr. Paul MICHEL</h3>
+                        <p>Directeur Général</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Menu Principal</div>
+                    <a href="direction-dashboard.html" class="nav-item active">
+                        <span class="nav-item-icon">📊</span>
+                        <span class="nav-item-text">Tableau de bord</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-item-icon">✍️</span>
+                        <span class="nav-item-text">En attente signature</span>
+                        <span class="nav-badge" id="badge-signatures">0</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-item-icon">✅</span>
+                        <span class="nav-item-text">Certificats signés</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Rapports Globaux</div>
+                    <a href="#" class="nav-item">
+                        <span class="nav-item-icon">📈</span>
+                        <span class="nav-item-text">Vue d'ensemble</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-item-icon">💰</span>
+                        <span class="nav-item-text">Rapport Financier</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="../index.html" class="logout-btn">
+                    🚪 Se déconnecter
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <h1>Direction Générale - Dashboard</h1>
+                    <div class="breadcrumb">
+                        <span class="breadcrumb-item">Accueil</span>
+                        <span class="breadcrumb-item">Dashboard</span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <span class="topbar-action" id="date-actuelle"></span>
+                </div>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="stat-attente-signature">0</div>
+                            <div class="stat-label">En Attente de Signature</div>
+                        </div>
+                        <div class="stat-icon orange">✍️</div>
+                    </div>
+                    <div class="stat-change">Nécessite action</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="stat-signes-aujourdhui">0</div>
+                            <div class="stat-label">Signés Aujourd'hui</div>
+                        </div>
+                        <div class="stat-icon green">✅</div>
+                    </div>
+                    <div class="stat-change positive">Certificats validés</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="stat-total-mois">0</div>
+                            <div class="stat-label">Total Ce Mois</div>
+                        </div>
+                        <div class="stat-icon blue">📊</div>
+                    </div>
+                    <div class="stat-change positive">+0 vs mois dernier</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="stat-revenus">0 HTG</div>
+                            <div class="stat-label">Revenus Ce Mois</div>
+                        </div>
+                        <div class="stat-icon green">💰</div>
+                    </div>
+                    <div class="stat-change positive">Service Prénuptial</div>
+                </div>
+            </div>
+            
+            <!-- Certificats en Attente de Signature -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">✍️ Certificats en Attente de Signature</h2>
+                    <button class="btn btn-secondary" onclick="actualiserListe()">
+                        🔄 Actualiser
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>N° Dossier</th>
+                                <th>Couple</th>
+                                <th>Date Génération</th>
+                                <th>Signatures</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-attente-signature">
+                            <!-- Contenu généré dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Certificats Récemment Signés -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">✅ Certificats Récemment Signés</h2>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>N° Dossier</th>
+                                <th>Couple</th>
+                                <th>Date Signature</th>
+                                <th>Signataires</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-certificats-signes">
+                            <!-- Contenu généré dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Vue d'Ensemble des Services -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">📊 Vue d'Ensemble - Tous les Services</h2>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                    <div style="padding: 1.5rem; background: rgba(59, 130, 246, 0.05); border-left: 4px solid #3b82f6; border-radius: 0.5rem;">
+                        <h3 style="font-size: 1rem; color: #1e40af; margin-bottom: 0.5rem;">💑 Service Prénuptial</h3>
+                        <p style="font-size: 2rem; font-weight: bold; color: #1e40af;" id="total-prenuptial">0</p>
+                        <p style="font-size: 0.875rem; color: #6b7280;">Dossiers traités ce mois</p>
+                    </div>
+                    
+                    <div style="padding: 1.5rem; background: rgba(16, 185, 129, 0.05); border-left: 4px solid #10b981; border-radius: 0.5rem;">
+                        <h3 style="font-size: 1rem; color: #059669; margin-bottom: 0.5rem;">👶 Service Adoption</h3>
+                        <p style="font-size: 2rem; font-weight: bold; color: #059669;">0</p>
+                        <p style="font-size: 0.875rem; color: #6b7280;">Dossiers traités ce mois</p>
+                    </div>
+                    
+                    <div style="padding: 1.5rem; background: rgba(245, 158, 11, 0.05); border-left: 4px solid #f59e0b; border-radius: 0.5rem;">
+                        <h3 style="font-size: 1rem; color: #d97706; margin-bottom: 0.5rem;">🤝 Service Social</h3>
+                        <p style="font-size: 2rem; font-weight: bold; color: #d97706;">0</p>
+                        <p style="font-size: 0.875rem; color: #6b7280;">Bénéficiaires actifs</p>
+                    </div>
+                    
+                    <div style="padding: 1.5rem; background: rgba(139, 92, 246, 0.05); border-left: 4px solid #8b5cf6; border-radius: 0.5rem;">
+                        <h3 style="font-size: 1rem; color: #7c3aed; margin-bottom: 0.5rem;">📦 Service Logistique</h3>
+                        <p style="font-size: 2rem; font-weight: bold; color: #7c3aed;">-</p>
+                        <p style="font-size: 0.875rem; color: #6b7280;">Module à venir</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Modal Signer Certificat -->
+    <div id="modal-signature" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+        <div style="background: white; padding: 2rem; border-radius: 1rem; max-width: 600px; width: 90%;">
+            <h2 style="margin-bottom: 1.5rem;">Signer le Certificat Prénuptial</h2>
+            
+            <form id="form-signature">
+                <input type="hidden" id="dossier-id">
+                
+                <div class="form-group">
+                    <label class="form-label">Dossier</label>
+                    <input type="text" id="dossier-info" class="form-input" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Couple</label>
+                    <input type="text" id="couple-info" class="form-input" readonly>
+                </div>
+                
+                <div style="background: rgba(59, 130, 246, 0.1); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem;">
+                    <h3 style="font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem;">📋 Signatures Requises</h3>
+                    <div style="display: grid; gap: 0.5rem; font-size: 0.875rem;">
+                        <div>
+                            <input type="checkbox" id="signature-medecin" required>
+                            <label for="signature-medecin">✅ Signature du Médecin</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="signature-directeur" required>
+                            <label for="signature-directeur">✅ Signature du Directeur Général</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="signature-administratif" required>
+                            <label for="signature-administratif">✅ Signature Administratif</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Observations</label>
+                    <textarea name="observations" class="form-textarea" placeholder="Notes supplémentaires..."></textarea>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem;">
+                    <button type="button" class="btn btn-secondary" onclick="fermerModal()">
+                        Annuler
+                    </button>
+                    <button type="submit" class="btn btn-success">
+                        ✍️ Valider les Signatures
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="../assets/js/data.js"></script>
+    <script>
+        // Afficher la date actuelle
+        document.getElementById('date-actuelle').textContent = new Date().toLocaleDateString('fr-FR', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+        
+        // Mettre à jour les statistiques
+        function mettreAJourStatistiques() {
+            const attenteSignature = demoData.dossiers.filter(d => d.statut === 'en_attente_signature').length;
+            document.getElementById('stat-attente-signature').textContent = attenteSignature;
+            document.getElementById('badge-signatures').textContent = attenteSignature;
+            
+            const termines = demoData.dossiers.filter(d => d.statut === 'termine').length;
+            document.getElementById('stat-signes-aujourdhui').textContent = termines;
+            document.getElementById('stat-total-mois').textContent = demoData.stats.total_dossiers;
+            
+            document.getElementById('stat-revenus').textContent = formatMontant(demoData.stats.revenus_mois);
+            
+            document.getElementById('total-prenuptial').textContent = demoData.stats.total_dossiers;
+        }
+        
+        // Afficher les certificats en attente
+        function afficherCertificatsAttente() {
+            const tbody = document.getElementById('table-attente-signature');
+            const certificatsAttente = demoData.dossiers.filter(d => d.statut === 'en_attente_signature');
+            
+            if (certificatsAttente.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 2rem; color: #6b7280;">Aucun certificat en attente de signature</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = certificatsAttente.map(dossier => `
+                <tr>
+                    <td><strong>${dossier.numero_dossier}</strong></td>
+                    <td>
+                        ${dossier.prenom_homme} ${dossier.nom_homme}<br>
+                        <small style="color: #6b7280;">&amp; ${dossier.prenom_femme} ${dossier.nom_femme}</small>
+                    </td>
+                    <td>${formatDate(dossier.date_resultats)}</td>
+                    <td>
+                        <div style="font-size: 0.75rem;">
+                            <span style="color: #9ca3af;">⏳ Médecin</span><br>
+                            <span style="color: #9ca3af;">⏳ Directeur</span><br>
+                            <span style="color: #9ca3af;">⏳ Administratif</span>
+                        </div>
+                    </td>
+                    <td>
+                        <button class="btn btn-success" style="padding: 0.25rem 0.75rem; font-size: 0.75rem;" onclick="ouvrirModalSignature(${dossier.id})">
+                            ✍️ Signer
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        // Afficher les certificats signés
+        function afficherCertificatsSignes() {
+            const tbody = document.getElementById('table-certificats-signes');
+            const certificatsSignes = demoData.dossiers.filter(d => d.statut === 'termine');
+            
+            if (certificatsSignes.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 2rem; color: #6b7280;">Aucun certificat signé</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = certificatsSignes.map(dossier => `
+                <tr>
+                    <td><strong>${dossier.numero_dossier}</strong></td>
+                    <td>
+                        ${dossier.prenom_homme} ${dossier.nom_homme}<br>
+                        <small style="color: #6b7280;">&amp; ${dossier.prenom_femme} ${dossier.nom_femme}</small>
+                    </td>
+                    <td>${formatDate(dossier.date_signature)}</td>
+                    <td>
+                        <div style="font-size: 0.75rem;">
+                            <span style="color: #059669;">✅ Médecin</span><br>
+                            <span style="color: #059669;">✅ Directeur</span><br>
+                            <span style="color: #059669;">✅ Administratif</span>
+                        </div>
+                    </td>
+                    <td><span class="status-badge termine">✅ Signé</span></td>
+                </tr>
+            `).join('');
+        }
+        
+        // Ouvrir modal signature
+        function ouvrirModalSignature(dossierId) {
+            const dossier = getDossierById(dossierId);
+            
+            document.getElementById('dossier-id').value = dossierId;
+            document.getElementById('dossier-info').value = dossier.numero_dossier;
+            document.getElementById('couple-info').value = 
+                `${dossier.prenom_homme} ${dossier.nom_homme} & ${dossier.prenom_femme} ${dossier.nom_femme}`;
+            
+            document.getElementById('modal-signature').style.display = 'flex';
+        }
+        
+        // Fermer modal
+        function fermerModal() {
+            document.getElementById('modal-signature').style.display = 'none';
+            document.getElementById('form-signature').reset();
+        }
+        
+        // Soumettre la signature
+        document.getElementById('form-signature').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const dossierId = parseInt(document.getElementById('dossier-id').value);
+            const dossier = getDossierById(dossierId);
+            
+            // Vérifier que toutes les signatures sont cochées
+            const medecin = document.getElementById('signature-medecin').checked;
+            const directeur = document.getElementById('signature-directeur').checked;
+            const administratif = document.getElementById('signature-administratif').checked;
+            
+            if (!medecin || !directeur || !administratif) {
+                alert('Toutes les signatures doivent être validées');
+                return;
+            }
+            
+            // Mettre à jour le dossier
+            dossier.statut = 'termine';
+            dossier.date_signature = new Date().toISOString().split('T')[0];
+            
+            // Sauvegarder
+            mettreAJourStats();
+            sauvegarderDonnees();
+            
+            // Notification
+            afficherNotification(`✅ Certificat signé avec succès pour le dossier ${dossier.numero_dossier}`, 'success');
+            fermerModal();
+            
+            // Actualiser
+            mettreAJourStatistiques();
+            afficherCertificatsAttente();
+            afficherCertificatsSignes();
+        });
+        
+        // Actualiser
+        function actualiserListe() {
+            afficherCertificatsAttente();
+            afficherCertificatsSignes();
+            afficherNotification('Liste actualisée', 'success');
+        }
+        
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            mettreAJourStatistiques();
+            afficherCertificatsAttente();
+            afficherCertificatsSignes();
+        });
+    </script>
+</body>
+</html>

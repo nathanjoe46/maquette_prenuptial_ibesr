@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Prénuptial - Dashboard</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="main-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">IBESR</div>
+                    <div class="sidebar-title">
+                        <h2>IBESR</h2>
+                        <p>Service Prénuptial</p>
+                    </div>
+                </div>
+                
+                <div class="user-info">
+                    <div class="user-avatar">MJ</div>
+                    <div class="user-details">
+                        <h3>Marie JOSEPH</h3>
+                        <p>Agent Prénuptial</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Menu Principal</div>
+                    <a href="agent-dashboard.html" class="nav-item active">
+                        <span class="nav-item-icon">📊</span>
+                        <span class="nav-item-text">Tableau de bord</span>
+                    </a>
+                    <a href="agent-nouveau-dossier.html" class="nav-item">
+                        <span class="nav-item-icon">➕</span>
+                        <span class="nav-item-text">Nouveau dossier</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-item-icon">📁</span>
+                        <span class="nav-item-text">Tous les dossiers</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Actions Rapides</div>
+                    <a href="#" class="nav-item">
+                        <span class="nav-item-icon">⏳</span>
+                        <span class="nav-item-text">En attente paiement</span>
+                        <span class="nav-badge" id="badge-attente-paiement">0</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-item-icon">🔬</span>
+                        <span class="nav-item-text">Au laboratoire</span>
+                        <span class="nav-badge" id="badge-labo">0</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-item-icon">✅</span>
+                        <span class="nav-item-text">Résultats disponibles</span>
+                        <span class="nav-badge" id="badge-resultats">0</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Rapports</div>
+                    <a href="#" class="nav-item">
+                        <span class="nav-item-icon">📈</span>
+                        <span class="nav-item-text">Statistiques</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-item-icon">🗃️</span>
+                        <span class="nav-item-text">Archives</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="../index.html" class="logout-btn">
+                    🚪 Se déconnecter
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <h1>Tableau de Bord</h1>
+                    <div class="breadcrumb">
+                        <span class="breadcrumb-item">Accueil</span>
+                        <span class="breadcrumb-item">Dashboard</span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <span class="topbar-action" id="date-actuelle"></span>
+                    <a href="agent-nouveau-dossier.html" class="topbar-action primary">
+                        ➕ Nouveau Dossier
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="stat-total">0</div>
+                            <div class="stat-label">Total Dossiers</div>
+                        </div>
+                        <div class="stat-icon blue">📁</div>
+                    </div>
+                    <div class="stat-change positive">+2 cette semaine</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="stat-attente">0</div>
+                            <div class="stat-label">En Attente Paiement</div>
+                        </div>
+                        <div class="stat-icon orange">⏳</div>
+                    </div>
+                    <div class="stat-change">Nécessite action</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="stat-en-cours">0</div>
+                            <div class="stat-label">Dossiers En Cours</div>
+                        </div>
+                        <div class="stat-icon blue">🔄</div>
+                    </div>
+                    <div class="stat-change positive">Progression normale</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="stat-termines">0</div>
+                            <div class="stat-label">Dossiers Terminés</div>
+                        </div>
+                        <div class="stat-icon green">✅</div>
+                    </div>
+                    <div class="stat-change positive">+1 aujourd'hui</div>
+                </div>
+            </div>
+            
+            <!-- Liste des Dossiers -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">Dossiers Récents</h2>
+                    <div class="card-actions">
+                        <select class="form-select" id="filter-statut" style="width: auto;">
+                            <option value="">Tous les statuts</option>
+                            <option value="en_attente_paiement">En attente paiement</option>
+                            <option value="paye">Payé</option>
+                            <option value="en_attente_labo">Au laboratoire</option>
+                            <option value="resultats_disponibles">Résultats disponibles</option>
+                            <option value="en_attente_signature">En attente signature</option>
+                            <option value="termine">Terminé</option>
+                        </select>
+                        <button class="btn btn-secondary" onclick="actualiserDossiers()">
+                            🔄 Actualiser
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>N° Dossier</th>
+                                <th>Couple</th>
+                                <th>Téléphone</th>
+                                <th>Date Création</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-dossiers">
+                            <!-- Contenu généré dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Dossiers Nécessitant une Action -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">⚠️ Actions Requises</h2>
+                </div>
+                
+                <div id="actions-requises">
+                    <!-- Contenu généré dynamiquement -->
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="../assets/js/data.js"></script>
+    <script>
+        // Afficher la date actuelle
+        document.getElementById('date-actuelle').textContent = new Date().toLocaleDateString('fr-FR', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+        
+        // Mettre à jour les statistiques
+        function mettreAJourStatistiques() {
+            document.getElementById('stat-total').textContent = demoData.stats.total_dossiers;
+            document.getElementById('stat-attente').textContent = demoData.stats.en_attente_paiement;
+            document.getElementById('stat-en-cours').textContent = demoData.stats.en_cours;
+            document.getElementById('stat-termines').textContent = demoData.stats.termines;
+            
+            // Badges
+            document.getElementById('badge-attente-paiement').textContent = demoData.stats.en_attente_paiement;
+            
+            const nbLabo = demoData.dossiers.filter(d => d.statut === 'en_attente_labo').length;
+            document.getElementById('badge-labo').textContent = nbLabo;
+            
+            const nbResultats = demoData.dossiers.filter(d => d.statut === 'resultats_disponibles').length;
+            document.getElementById('badge-resultats').textContent = nbResultats;
+        }
+        
+        // Afficher les dossiers
+        function afficherDossiers() {
+            const tbody = document.getElementById('table-dossiers');
+            const filtreStatut = document.getElementById('filter-statut').value;
+            
+            let dossiersFiltres = demoData.dossiers;
+            if (filtreStatut) {
+                dossiersFiltres = dossiers.filter(d => d.statut === filtreStatut);
+            }
+            
+            // Trier par date de création (plus récent en premier)
+            dossiersFiltres.sort((a, b) => new Date(b.date_creation) - new Date(a.date_creation));
+            
+            tbody.innerHTML = dossiersFiltres.map(dossier => `
+                <tr>
+                    <td>
+                        <strong>${dossier.numero_dossier || '<em>Non assigné</em>'}</strong>
+                    </td>
+                    <td>
+                        ${dossier.prenom_homme} ${dossier.nom_homme}<br>
+                        <small style="color: #6b7280;">&amp; ${dossier.prenom_femme} ${dossier.nom_femme}</small>
+                    </td>
+                    <td>${dossier.telephone}</td>
+                    <td>${formatDate(dossier.date_creation)}</td>
+                    <td>
+                        <span class="status-badge ${getStatutClass(dossier.statut)}">
+                            ${getStatutLabel(dossier.statut)}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="agent-detail-dossier.html?id=${dossier.id}" class="btn btn-primary" style="padding: 0.25rem 0.75rem; font-size: 0.75rem;">
+                            👁️ Voir
+                        </a>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        // Afficher les actions requises
+        function afficherActionsRequises() {
+            const container = document.getElementById('actions-requises');
+            
+            const dossiersAttentePaiement = demoData.dossiers.filter(d => d.statut === 'en_attente_paiement');
+            const dossiersResultats = demoData.dossiers.filter(d => d.statut === 'resultats_disponibles');
+            
+            let html = '';
+            
+            if (dossiersAttentePaiement.length === 0 && dossiersResultats.length === 0) {
+                html = '<p style="color: #6b7280; text-align: center; padding: 2rem;">✅ Aucune action requise pour le moment</p>';
+            } else {
+                if (dossiersAttentePaiement.length > 0) {
+                    html += '<div style="margin-bottom: 1rem;">';
+                    html += '<h3 style="font-size: 1rem; margin-bottom: 0.5rem; color: #d97706;">⏳ Dossiers en attente de paiement</h3>';
+                    dossiersAttentePaiement.forEach(d => {
+                        html += `<div style="padding: 0.75rem; background: rgba(245, 158, 11, 0.1); border-left: 3px solid #f59e0b; margin-bottom: 0.5rem; border-radius: 0.25rem;">
+                            <strong>${d.prenom_homme} ${d.nom_homme} &amp; ${d.prenom_femme} ${d.nom_femme}</strong> - 
+                            Créé le ${formatDate(d.date_creation)} - 
+                            <a href="agent-detail-dossier.html?id=${d.id}" style="color: #1e40af;">Gérer →</a>
+                        </div>`;
+                    });
+                    html += '</div>';
+                }
+                
+                if (dossiersResultats.length > 0) {
+                    html += '<div>';
+                    html += '<h3 style="font-size: 1rem; margin-bottom: 0.5rem; color: #3b82f6;">🔬 Résultats de laboratoire disponibles</h3>';
+                    dossiersResultats.forEach(d => {
+                        html += `<div style="padding: 0.75rem; background: rgba(59, 130, 246, 0.1); border-left: 3px solid #3b82f6; margin-bottom: 0.5rem; border-radius: 0.25rem;">
+                            <strong>${d.numero_dossier}</strong> - ${d.prenom_homme} ${d.nom_homme} &amp; ${d.prenom_femme} ${d.nom_femme} - 
+                            <a href="agent-detail-dossier.html?id=${d.id}" style="color: #1e40af;">Consulter →</a>
+                        </div>`;
+                    });
+                    html += '</div>';
+                }
+            }
+            
+            container.innerHTML = html;
+        }
+        
+        // Actualiser les dossiers
+        function actualiserDossiers() {
+            afficherDossiers();
+            afficherNotification('Liste des dossiers actualisée', 'success');
+        }
+        
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            mettreAJourStatistiques();
+            afficherDossiers();
+            afficherActionsRequises();
+            
+            // Filtre
+            document.getElementById('filter-statut').addEventListener('change', afficherDossiers);
+        });
+    </script>
+</body>
+</html>

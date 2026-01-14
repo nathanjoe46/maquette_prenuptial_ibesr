@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratoire Médical - Dashboard</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="main-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">IBESR</div>
+                    <div class="sidebar-title">
+                        <h2>IBESR</h2>
+                        <p>Laboratoire Médical</p>
+                    </div>
+                </div>
+                
+                <div class="user-info">
+                    <div class="user-avatar">CL</div>
+                    <div class="user-details">
+                        <h3>Dr. Claire LOUIS</h3>
+                        <p>Technicienne Labo</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Menu Principal</div>
+                    <a href="labo-dashboard.html" class="nav-item active">
+                        <span class="nav-item-icon">📊</span>
+                        <span class="nav-item-text">Tableau de bord</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-item-icon">🔬</span>
+                        <span class="nav-item-text">Analyses en cours</span>
+                        <span class="nav-badge" id="badge-analyses">0</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-item-icon">✅</span>
+                        <span class="nav-item-text">Résultats saisis</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Rapports</div>
+                    <a href="#" class="nav-item">
+                        <span class="nav-item-icon">📈</span>
+                        <span class="nav-item-text">Statistiques</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="../index.html" class="logout-btn">
+                    🚪 Se déconnecter
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <h1>Laboratoire Médical - Dashboard</h1>
+                    <div class="breadcrumb">
+                        <span class="breadcrumb-item">Accueil</span>
+                        <span class="breadcrumb-item">Dashboard</span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <span class="topbar-action" id="date-actuelle"></span>
+                </div>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="stat-en-attente">0</div>
+                            <div class="stat-label">Analyses en Attente</div>
+                        </div>
+                        <div class="stat-icon orange">⏳</div>
+                    </div>
+                    <div class="stat-change">À traiter</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="stat-traites-aujourdhui">0</div>
+                            <div class="stat-label">Traités Aujourd'hui</div>
+                        </div>
+                        <div class="stat-icon green">✅</div>
+                    </div>
+                    <div class="stat-change positive">+0 depuis ce matin</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="stat-total-mois">0</div>
+                            <div class="stat-label">Total Ce Mois</div>
+                        </div>
+                        <div class="stat-icon blue">📊</div>
+                    </div>
+                    <div class="stat-change positive">Progression normale</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="stat-taux-ok">0%</div>
+                            <div class="stat-label">Taux Résultats OK</div>
+                        </div>
+                        <div class="stat-icon green">📈</div>
+                    </div>
+                    <div class="stat-change positive">Excellente santé</div>
+                </div>
+            </div>
+            
+            <!-- Dossiers en Attente d'Analyses -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">🔬 Dossiers en Attente d'Analyses</h2>
+                    <button class="btn btn-secondary" onclick="actualiserListe()">
+                        🔄 Actualiser
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>N° Dossier</th>
+                                <th>Couple</th>
+                                <th>Date Envoi Labo</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-attente-labo">
+                            <!-- Contenu généré dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Résultats Récemment Saisis -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">✅ Résultats Récemment Saisis</h2>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>N° Dossier</th>
+                                <th>Couple</th>
+                                <th>Date Analyse</th>
+                                <th>Résultat</th>
+                                <th>Technicien</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-resultats-recents">
+                            <!-- Contenu généré dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Modal Saisir Résultats -->
+    <div id="modal-resultats" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; overflow-y: auto; padding: 2rem;">
+        <div style="background: white; padding: 2rem; border-radius: 1rem; max-width: 900px; width: 90%; margin: 0 auto;">
+            <h2 style="margin-bottom: 1.5rem;">Saisir les Résultats d'Analyses</h2>
+            
+            <form id="form-resultats">
+                <input type="hidden" id="dossier-id">
+                
+                <div class="form-group">
+                    <label class="form-label">Dossier</label>
+                    <input type="text" id="dossier-info" class="form-input" readonly>
+                </div>
+                
+                <!-- Résultats Homme -->
+                <h3 style="margin: 2rem 0 1rem; color: #1e40af; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem;">
+                    👨 Résultats - Sexe Masculin
+                </h3>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label required">VDRL Qualitatif</label>
+                        <select name="vdrl_homme" class="form-select" required>
+                            <option value="">Sélectionnez...</option>
+                            <option value="normal">Normal</option>
+                            <option value="positif">Positif</option>
+                            <option value="negatif">Négatif</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Groupe Sanguin</label>
+                        <select name="groupe_sanguin_homme" class="form-select" required>
+                            <option value="">Sélectionnez...</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Glycémie à jeûn (mg/dL)</label>
+                        <input type="number" name="glycemie_homme" class="form-input" step="0.1" required placeholder="Ex: 95">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Sickling Test</label>
+                        <select name="sickling_homme" class="form-select" required>
+                            <option value="">Sélectionnez...</option>
+                            <option value="positif">Positif</option>
+                            <option value="negatif">Négatif</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">ELISA Test</label>
+                        <select name="elisa_homme" class="form-select" required>
+                            <option value="">Sélectionnez...</option>
+                            <option value="positif">Positif</option>
+                            <option value="negatif">Négatif</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Western Blot</label>
+                        <select name="western_blot_homme" class="form-select" required>
+                            <option value="">Sélectionnez...</option>
+                            <option value="positif">Positif</option>
+                            <option value="negatif">Négatif</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Résultats Femme -->
+                <h3 style="margin: 2rem 0 1rem; color: #db2777; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem;">
+                    👩 Résultats - Sexe Féminin
+                </h3>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label required">VDRL Qualitatif</label>
+                        <select name="vdrl_femme" class="form-select" required>
+                            <option value="">Sélectionnez...</option>
+                            <option value="normal">Normal</option>
+                            <option value="positif">Positif</option>
+                            <option value="negatif">Négatif</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Groupe Sanguin</label>
+                        <select name="groupe_sanguin_femme" class="form-select" required>
+                            <option value="">Sélectionnez...</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Glycémie à jeûn (mg/dL)</label>
+                        <input type="number" name="glycemie_femme" class="form-input" step="0.1" required placeholder="Ex: 88">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Sickling Test</label>
+                        <select name="sickling_femme" class="form-select" required>
+                            <option value="">Sélectionnez...</option>
+                            <option value="positif">Positif</option>
+                            <option value="negatif">Négatif</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">ELISA Test</label>
+                        <select name="elisa_femme" class="form-select" required>
+                            <option value="">Sélectionnez...</option>
+                            <option value="positif">Positif</option>
+                            <option value="negatif">Négatif</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Western Blot</label>
+                        <select name="western_blot_femme" class="form-select" required>
+                            <option value="">Sélectionnez...</option>
+                            <option value="positif">Positif</option>
+                            <option value="negatif">Négatif</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Informations générales -->
+                <div class="form-group" style="margin-top: 2rem;">
+                    <label class="form-label">Observations</label>
+                    <textarea name="observations" class="form-textarea" placeholder="Notes supplémentaires..."></textarea>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem;">
+                    <button type="button" class="btn btn-secondary" onclick="fermerModal()">
+                        Annuler
+                    </button>
+                    <button type="submit" class="btn btn-success">
+                        ✅ Enregistrer les Résultats
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="../assets/js/data.js"></script>
+    <script>
+        // Afficher la date actuelle
+        document.getElementById('date-actuelle').textContent = new Date().toLocaleDateString('fr-FR', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+        
+        // Mettre à jour les statistiques
+        function mettreAJourStatistiques() {
+            const enAttente = demoData.dossiers.filter(d => d.statut === 'en_attente_labo').length;
+            document.getElementById('stat-en-attente').textContent = enAttente;
+            document.getElementById('badge-analyses').textContent = enAttente;
+            
+            // Pour la démo, on compte les dossiers avec résultats
+            const avecResultats = Object.keys(demoData.resultatsLabo).length;
+            document.getElementById('stat-traites-aujourdhui').textContent = avecResultats;
+            document.getElementById('stat-total-mois').textContent = avecResultats;
+            
+            // Calculer taux OK
+            if (avecResultats > 0) {
+                const tauxOK = 100;  // Pour la démo, tous OK
+                document.getElementById('stat-taux-ok').textContent = tauxOK + '%';
+            }
+        }
+        
+        // Afficher les dossiers en attente
+        function afficherDossiersAttente() {
+            const tbody = document.getElementById('table-attente-labo');
+            const dossiersLabo = demoData.dossiers.filter(d => d.statut === 'en_attente_labo');
+            
+            if (dossiersLabo.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 2rem; color: #6b7280;">Aucun dossier en attente d\'analyses</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = dossiersLabo.map(dossier => `
+                <tr>
+                    <td><strong>${dossier.numero_dossier}</strong></td>
+                    <td>
+                        ${dossier.prenom_homme} ${dossier.nom_homme}<br>
+                        <small style="color: #6b7280;">&amp; ${dossier.prenom_femme} ${dossier.nom_femme}</small>
+                    </td>
+                    <td>${formatDate(dossier.date_envoi_labo)}</td>
+                    <td><span class="status-badge labo">En attente</span></td>
+                    <td>
+                        <button class="btn btn-primary" style="padding: 0.25rem 0.75rem; font-size: 0.75rem;" onclick="ouvrirModalResultats(${dossier.id})">
+                            🔬 Saisir Résultats
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        // Afficher les résultats récents
+        function afficherResultatsRecents() {
+            const tbody = document.getElementById('table-resultats-recents');
+            const dossiersAvecResultats = demoData.dossiers.filter(d => 
+                d.statut === 'resultats_disponibles' || 
+                d.statut === 'en_attente_signature' || 
+                d.statut === 'termine'
+            );
+            
+            if (dossiersAvecResultats.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 2rem; color: #6b7280;">Aucun résultat saisi</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = dossiersAvecResultats.map(dossier => {
+                const resultats = demoData.resultatsLabo[dossier.id];
+                const resultatOK = resultats && resultats.homme.resultat_global === 'ok' && resultats.femme.resultat_global === 'ok';
+                
+                return `
+                    <tr>
+                        <td><strong>${dossier.numero_dossier}</strong></td>
+                        <td>
+                            ${dossier.prenom_homme} ${dossier.nom_homme}<br>
+                            <small style="color: #6b7280;">&amp; ${dossier.prenom_femme} ${dossier.nom_femme}</small>
+                        </td>
+                        <td>${resultats ? formatDate(resultats.date_analyse) : '-'}</td>
+                        <td>
+                            <span class="status-badge ${resultatOK ? 'termine' : 'bloque'}">
+                                ${resultatOK ? '✅ OK' : '❌ Problème'}
+                            </span>
+                        </td>
+                        <td>${resultats ? resultats.technicien : '-'}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        // Ouvrir modal résultats
+        function ouvrirModalResultats(dossierId) {
+            const dossier = getDossierById(dossierId);
+            
+            document.getElementById('dossier-id').value = dossierId;
+            document.getElementById('dossier-info').value = 
+                `${dossier.numero_dossier} - ${dossier.prenom_homme} ${dossier.nom_homme} & ${dossier.prenom_femme} ${dossier.nom_femme}`;
+            
+            document.getElementById('modal-resultats').style.display = 'block';
+        }
+        
+        // Fermer modal
+        function fermerModal() {
+            document.getElementById('modal-resultats').style.display = 'none';
+            document.getElementById('form-resultats').reset();
+        }
+        
+        // Soumettre les résultats
+        document.getElementById('form-resultats').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const dossierId = parseInt(document.getElementById('dossier-id').value);
+            const dossier = getDossierById(dossierId);
+            const formData = new FormData(this);
+            
+            // Créer les résultats
+            demoData.resultatsLabo[dossierId] = {
+                homme: {
+                    vdrl: formData.get('vdrl_homme'),
+                    groupe_sanguin: formData.get('groupe_sanguin_homme'),
+                    glycemie: formData.get('glycemie_homme'),
+                    sickling: formData.get('sickling_homme'),
+                    elisa: formData.get('elisa_homme'),
+                    western_blot: formData.get('western_blot_homme'),
+                    resultat_global: 'ok'  // Pour la démo
+                },
+                femme: {
+                    vdrl: formData.get('vdrl_femme'),
+                    groupe_sanguin: formData.get('groupe_sanguin_femme'),
+                    glycemie: formData.get('glycemie_femme'),
+                    sickling: formData.get('sickling_femme'),
+                    elisa: formData.get('elisa_femme'),
+                    western_blot: formData.get('western_blot_femme'),
+                    resultat_global: 'ok'  // Pour la démo
+                },
+                date_analyse: new Date().toISOString().split('T')[0],
+                technicien: 'Dr. Claire LOUIS'
+            };
+            
+            // Mettre à jour le statut du dossier
+            dossier.statut = 'resultats_disponibles';
+            dossier.date_resultats = new Date().toISOString().split('T')[0];
+            
+            // Sauvegarder
+            sauvegarderDonnees();
+            
+            // Notification
+            afficherNotification(`✅ Résultats enregistrés avec succès pour le dossier ${dossier.numero_dossier}`, 'success');
+            fermerModal();
+            
+            // Actualiser
+            mettreAJourStatistiques();
+            afficherDossiersAttente();
+            afficherResultatsRecents();
+        });
+        
+        // Actualiser
+        function actualiserListe() {
+            afficherDossiersAttente();
+            afficherResultatsRecents();
+            afficherNotification('Liste actualisée', 'success');
+        }
+        
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            mettreAJourStatistiques();
+            afficherDossiersAttente();
+            afficherResultatsRecents();
+        });
+    </script>
+</body>
+</html>

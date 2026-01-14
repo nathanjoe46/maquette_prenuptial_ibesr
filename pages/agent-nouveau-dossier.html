@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouveau Dossier Prénuptial</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="main-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">IBESR</div>
+                    <div class="sidebar-title">
+                        <h2>IBESR</h2>
+                        <p>Service Prénuptial</p>
+                    </div>
+                </div>
+                
+                <div class="user-info">
+                    <div class="user-avatar">MJ</div>
+                    <div class="user-details">
+                        <h3>Marie JOSEPH</h3>
+                        <p>Agent Prénuptial</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Menu Principal</div>
+                    <a href="agent-dashboard.html" class="nav-item">
+                        <span class="nav-item-icon">📊</span>
+                        <span class="nav-item-text">Tableau de bord</span>
+                    </a>
+                    <a href="agent-nouveau-dossier.html" class="nav-item active">
+                        <span class="nav-item-icon">➕</span>
+                        <span class="nav-item-text">Nouveau dossier</span>
+                    </a>
+                    <a href="agent-dashboard.html" class="nav-item">
+                        <span class="nav-item-icon">📁</span>
+                        <span class="nav-item-text">Tous les dossiers</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="../index.html" class="logout-btn">
+                    🚪 Se déconnecter
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <h1>Nouveau Dossier Prénuptial</h1>
+                    <div class="breadcrumb">
+                        <span class="breadcrumb-item">Accueil</span>
+                        <span class="breadcrumb-item">Nouveau Dossier</span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <a href="agent-dashboard.html" class="topbar-action">
+                        ← Retour au dashboard
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Formulaire -->
+            <form id="form-nouveau-dossier" class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">Informations du Couple</h2>
+                </div>
+                
+                <!-- Section Homme -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.125rem; color: #1e40af; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #e5e7eb;">
+                        👨 SEXE MASCULIN
+                    </h3>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label required">Nom</label>
+                            <input type="text" name="nom_homme" class="form-input" required 
+                                   placeholder="Ex: JEAN">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required">Prénom</label>
+                            <input type="text" name="prenom_homme" class="form-input" required 
+                                   placeholder="Ex: Pierre">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required">Lieu de Naissance</label>
+                            <input type="text" name="lieu_naissance_homme" class="form-input" required 
+                                   placeholder="Ex: Port-au-Prince">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required">Date de Naissance</label>
+                            <input type="date" name="date_naissance_homme" class="form-input" required>
+                            <small class="form-help">Âge: <span id="age-homme">-</span> ans</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Religion</label>
+                            <select name="religion_homme" class="form-select">
+                                <option value="">Sélectionnez...</option>
+                                <option value="Catholique">Catholique</option>
+                                <option value="Protestant">Protestant</option>
+                                <option value="Évangélique">Évangélique</option>
+                                <option value="Adventiste">Adventiste</option>
+                                <option value="Vodou">Vodou</option>
+                                <option value="Autre">Autre</option>
+                                <option value="Aucune">Aucune</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Nationalité Actuelle</label>
+                            <input type="text" name="nationalite_homme" class="form-input" 
+                                   placeholder="Ex: Haïtienne" value="Haïtienne">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Profession</label>
+                            <input type="text" name="profession_homme" class="form-input" 
+                                   placeholder="Ex: Ingénieur">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Niveau d'Études</label>
+                            <select name="niveau_etudes_homme" class="form-select">
+                                <option value="">Sélectionnez...</option>
+                                <option value="Primaire">Primaire</option>
+                                <option value="Secondaire">Secondaire</option>
+                                <option value="Universitaire">Universitaire</option>
+                                <option value="Professionnel">Professionnel</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Travaille actuellement ?</label>
+                            <select name="travaille_homme" class="form-select">
+                                <option value="1">Oui</option>
+                                <option value="0">Non</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required">Condition Matrimoniale</label>
+                            <select name="condition_matrimoniale_homme" class="form-select" required>
+                                <option value="celibataire">Célibataire</option>
+                                <option value="veuf">Veuf</option>
+                                <option value="divorce">Divorcé</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Nombre d'Enfants</label>
+                            <input type="number" name="nombre_enfants_homme" class="form-input" 
+                                   value="0" min="0">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Identification (NIF/Passeport)</label>
+                            <input type="text" name="identification_homme" class="form-input" 
+                                   placeholder="Ex: 001-234-567-8">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Résidence durant les 5 dernières années</label>
+                        <textarea name="residence_5ans_homme" class="form-textarea" 
+                                  placeholder="Adresses de résidence..."></textarea>
+                    </div>
+                </div>
+                
+                <!-- Section Femme -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.125rem; color: #db2777; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #e5e7eb;">
+                        👩 SEXE FÉMININ
+                    </h3>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label required">Nom</label>
+                            <input type="text" name="nom_femme" class="form-input" required 
+                                   placeholder="Ex: LOUIS">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required">Prénom</label>
+                            <input type="text" name="prenom_femme" class="form-input" required 
+                                   placeholder="Ex: Marie">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required">Lieu de Naissance</label>
+                            <input type="text" name="lieu_naissance_femme" class="form-input" required 
+                                   placeholder="Ex: Cap-Haïtien">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required">Date de Naissance</label>
+                            <input type="date" name="date_naissance_femme" class="form-input" required>
+                            <small class="form-help">Âge: <span id="age-femme">-</span> ans</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Religion</label>
+                            <select name="religion_femme" class="form-select">
+                                <option value="">Sélectionnez...</option>
+                                <option value="Catholique">Catholique</option>
+                                <option value="Protestant">Protestant</option>
+                                <option value="Évangélique">Évangélique</option>
+                                <option value="Adventiste">Adventiste</option>
+                                <option value="Vodou">Vodou</option>
+                                <option value="Autre">Autre</option>
+                                <option value="Aucune">Aucune</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Nationalité Actuelle</label>
+                            <input type="text" name="nationalite_femme" class="form-input" 
+                                   placeholder="Ex: Haïtienne" value="Haïtienne">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Profession</label>
+                            <input type="text" name="profession_femme" class="form-input" 
+                                   placeholder="Ex: Enseignante">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Niveau d'Études</label>
+                            <select name="niveau_etudes_femme" class="form-select">
+                                <option value="">Sélectionnez...</option>
+                                <option value="Primaire">Primaire</option>
+                                <option value="Secondaire">Secondaire</option>
+                                <option value="Universitaire">Universitaire</option>
+                                <option value="Professionnel">Professionnel</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Travaille actuellement ?</label>
+                            <select name="travaille_femme" class="form-select">
+                                <option value="1">Oui</option>
+                                <option value="0">Non</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required">Condition Matrimoniale</label>
+                            <select name="condition_matrimoniale_femme" class="form-select" required>
+                                <option value="celibataire">Célibataire</option>
+                                <option value="veuve">Veuve</option>
+                                <option value="divorcee">Divorcée</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Nombre d'Enfants</label>
+                            <input type="number" name="nombre_enfants_femme" class="form-input" 
+                                   value="0" min="0">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Identification (NIF/Passeport)</label>
+                            <input type="text" name="identification_femme" class="form-input" 
+                                   placeholder="Ex: 001-987-654-3">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Résidence durant les 5 dernières années</label>
+                        <textarea name="residence_5ans_femme" class="form-textarea" 
+                                  placeholder="Adresses de résidence..."></textarea>
+                    </div>
+                </div>
+                
+                <!-- Section Couple -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1.125rem; color: #059669; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #e5e7eb;">
+                        💑 INFORMATIONS DU COUPLE
+                    </h3>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label required">Nature du Mariage</label>
+                            <select name="nature_mariage" class="form-select" required>
+                                <option value="civil">Civil</option>
+                                <option value="religieux">Religieux</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">État Civil</label>
+                            <input type="text" name="etat_civil" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required">Téléphone</label>
+                            <input type="tel" name="telephone" class="form-input" required 
+                                   placeholder="Ex: +509 3812-3456">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Adresse des Conjoints</label>
+                        <textarea name="adresse_conjoints" class="form-textarea" required 
+                                  placeholder="Adresse complète..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Observations / Notes</label>
+                        <textarea name="observations" class="form-textarea" 
+                                  placeholder="Notes supplémentaires..."></textarea>
+                    </div>
+                </div>
+                
+                <!-- Actions -->
+                <div style="display: flex; gap: 1rem; justify-content: flex-end; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                    <a href="agent-dashboard.html" class="btn btn-secondary">
+                        ← Annuler
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        💾 Créer le Dossier
+                    </button>
+                </div>
+            </form>
+        </main>
+    </div>
+    
+    <script src="../assets/js/data.js"></script>
+    <script>
+        // Calculer l'âge en temps réel
+        document.querySelector('[name="date_naissance_homme"]').addEventListener('change', function() {
+            const age = calculerAge(this.value);
+            document.getElementById('age-homme').textContent = age;
+        });
+        
+        document.querySelector('[name="date_naissance_femme"]').addEventListener('change', function() {
+            const age = calculerAge(this.value);
+            document.getElementById('age-femme').textContent = age;
+        });
+        
+        // Soumettre le formulaire
+        document.getElementById('form-nouveau-dossier').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Récupérer les données du formulaire
+            const formData = new FormData(this);
+            const nouveauDossier = {
+                id: demoData.dossiers.length + 1,
+                numero_dossier: null,
+                nom_homme: formData.get('nom_homme').toUpperCase(),
+                prenom_homme: formData.get('prenom_homme'),
+                lieu_naissance_homme: formData.get('lieu_naissance_homme'),
+                date_naissance_homme: formData.get('date_naissance_homme'),
+                religion_homme: formData.get('religion_homme'),
+                nationalite_homme: formData.get('nationalite_homme'),
+                residence_5ans_homme: formData.get('residence_5ans_homme'),
+                profession_homme: formData.get('profession_homme'),
+                niveau_etudes_homme: formData.get('niveau_etudes_homme'),
+                travaille_homme: formData.get('travaille_homme') === '1',
+                condition_matrimoniale_homme: formData.get('condition_matrimoniale_homme'),
+                nombre_enfants_homme: parseInt(formData.get('nombre_enfants_homme')) || 0,
+                identification_homme: formData.get('identification_homme'),
+                
+                nom_femme: formData.get('nom_femme').toUpperCase(),
+                prenom_femme: formData.get('prenom_femme'),
+                lieu_naissance_femme: formData.get('lieu_naissance_femme'),
+                date_naissance_femme: formData.get('date_naissance_femme'),
+                religion_femme: formData.get('religion_femme'),
+                nationalite_femme: formData.get('nationalite_femme'),
+                residence_5ans_femme: formData.get('residence_5ans_femme'),
+                profession_femme: formData.get('profession_femme'),
+                niveau_etudes_femme: formData.get('niveau_etudes_femme'),
+                travaille_femme: formData.get('travaille_femme') === '1',
+                condition_matrimoniale_femme: formData.get('condition_matrimoniale_femme'),
+                nombre_enfants_femme: parseInt(formData.get('nombre_enfants_femme')) || 0,
+                identification_femme: formData.get('identification_femme'),
+                
+                nature_mariage: formData.get('nature_mariage'),
+                etat_civil: formData.get('etat_civil'),
+                telephone: formData.get('telephone'),
+                adresse_conjoints: formData.get('adresse_conjoints'),
+                observations: formData.get('observations'),
+                
+                statut: 'en_attente_paiement',
+                date_creation: new Date().toISOString().split('T')[0],
+                date_paiement: null,
+                montant_paye: 0,
+                agent_responsable: 'Marie JOSEPH'
+            };
+            
+            // Ajouter le dossier
+            demoData.dossiers.push(nouveauDossier);
+            mettreAJourStats();
+            sauvegarderDonnees();
+            
+            // Notification et redirection
+            afficherNotification('✅ Dossier créé avec succès ! Le couple doit maintenant se rendre à la comptabilité pour payer.', 'success');
+            
+            setTimeout(() => {
+                window.location.href = `agent-detail-dossier.html?id=${nouveauDossier.id}`;
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

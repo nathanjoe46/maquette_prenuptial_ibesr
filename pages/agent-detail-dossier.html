@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails du Dossier</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="main-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">IBESR</div>
+                    <div class="sidebar-title">
+                        <h2>IBESR</h2>
+                        <p>Service Prénuptial</p>
+                    </div>
+                </div>
+                
+                <div class="user-info">
+                    <div class="user-avatar">MJ</div>
+                    <div class="user-details">
+                        <h3>Marie JOSEPH</h3>
+                        <p>Agent Prénuptial</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Menu Principal</div>
+                    <a href="agent-dashboard.html" class="nav-item">
+                        <span class="nav-item-icon">📊</span>
+                        <span class="nav-item-text">Tableau de bord</span>
+                    </a>
+                    <a href="agent-nouveau-dossier.html" class="nav-item">
+                        <span class="nav-item-icon">➕</span>
+                        <span class="nav-item-text">Nouveau dossier</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="../index.html" class="logout-btn">
+                    🚪 Se déconnecter
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <h1 id="page-title">Dossier #...</h1>
+                    <div class="breadcrumb">
+                        <span class="breadcrumb-item">Accueil</span>
+                        <span class="breadcrumb-item">Dossiers</span>
+                        <span class="breadcrumb-item" id="breadcrumb-numero">...</span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <a href="agent-dashboard.html" class="topbar-action">
+                        ← Retour
+                    </a>
+                    <button class="topbar-action primary" onclick="imprimerBonLabo()">
+                        🖨️ Imprimer Bon Labo
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Statut et Actions -->
+            <div class="content-card" id="card-statut">
+                <!-- Contenu généré dynamiquement -->
+            </div>
+            
+            <!-- Timeline du Dossier -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">📅 Timeline du Dossier</h2>
+                </div>
+                
+                <div id="timeline-container" style="padding: 1rem;">
+                    <!-- Contenu généré dynamiquement -->
+                </div>
+            </div>
+            
+            <!-- Informations Couple -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">👥 Informations du Couple</h2>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <!-- Homme -->
+                    <div>
+                        <h3 style="font-size: 1rem; color: #1e40af; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #e5e7eb;">
+                            👨 SEXE MASCULIN
+                        </h3>
+                        <div id="info-homme" style="font-size: 0.875rem;">
+                            <!-- Contenu généré dynamiquement -->
+                        </div>
+                    </div>
+                    
+                    <!-- Femme -->
+                    <div>
+                        <h3 style="font-size: 1rem; color: #db2777; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #e5e7eb;">
+                            👩 SEXE FÉMININ
+                        </h3>
+                        <div id="info-femme" style="font-size: 0.875rem;">
+                            <!-- Contenu généré dynamiquement -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e5e7eb;">
+                    <h3 style="font-size: 1rem; color: #059669; margin-bottom: 1rem;">
+                        💑 INFORMATIONS DU COUPLE
+                    </h3>
+                    <div id="info-couple" style="font-size: 0.875rem;">
+                        <!-- Contenu généré dynamiquement -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Résultats Laboratoire (si disponibles) -->
+            <div class="content-card" id="card-resultats-labo" style="display: none;">
+                <div class="card-header">
+                    <h2 class="card-title">🔬 Résultats Laboratoire</h2>
+                </div>
+                
+                <div id="resultats-labo-content">
+                    <!-- Contenu généré dynamiquement -->
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="../assets/js/data.js"></script>
+    <script>
+        // Récupérer l'ID du dossier depuis l'URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const dossierId = parseInt(urlParams.get('id'));
+        const dossier = getDossierById(dossierId);
+        
+        if (!dossier) {
+            alert('Dossier introuvable');
+            window.location.href = 'agent-dashboard.html';
+        }
+        
+        // Mettre à jour le titre
+        document.getElementById('page-title').textContent = 
+            `Dossier ${dossier.numero_dossier || '#' + dossier.id}`;
+        document.getElementById('breadcrumb-numero').textContent = 
+            dossier.numero_dossier || '#' + dossier.id;
+        
+        // Afficher le statut et actions
+        function afficherStatut() {
+            const cardStatut = document.getElementById('card-statut');
+            
+            let actionsHTML = '';
+            let messageHTML = '';
+            
+            switch (dossier.statut) {
+                case 'en_attente_paiement':
+                    messageHTML = `
+                        <div style="background: rgba(245, 158, 11, 0.1); padding: 1.5rem; border-left: 4px solid #f59e0b; border-radius: 0.5rem;">
+                            <h3 style="font-size: 1.125rem; color: #d97706; margin-bottom: 0.5rem;">⏳ En Attente de Paiement</h3>
+                            <p style="color: #6b7280;">Le couple doit se rendre à la comptabilité pour effectuer le paiement des frais de dossier (2,500 HTG).</p>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'paye':
+                    messageHTML = `
+                        <div style="background: rgba(16, 185, 129, 0.1); padding: 1.5rem; border-left: 4px solid #10b981; border-radius: 0.5rem;">
+                            <h3 style="font-size: 1.125rem; color: #059669; margin-bottom: 0.5rem;">✅ Paiement Effectué</h3>
+                            <p style="color: #6b7280;">Numéro de dossier: <strong>${dossier.numero_dossier}</strong><br>
+                            Le couple peut maintenant être envoyé au laboratoire pour les analyses médicales.</p>
+                        </div>
+                    `;
+                    actionsHTML = `
+                        <button class="btn btn-primary" onclick="envoyerAuLabo()">
+                            🔬 Envoyer au Laboratoire
+                        </button>
+                    `;
+                    break;
+                    
+                case 'en_attente_labo':
+                    messageHTML = `
+                        <div style="background: rgba(59, 130, 246, 0.1); padding: 1.5rem; border-left: 4px solid #3b82f6; border-radius: 0.5rem;">
+                            <h3 style="font-size: 1.125rem; color: #2563eb; margin-bottom: 0.5rem;">🔬 Au Laboratoire</h3>
+                            <p style="color: #6b7280;">Le couple est actuellement au laboratoire pour effectuer les tests médicaux requis.</p>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'resultats_disponibles':
+                    messageHTML = `
+                        <div style="background: rgba(16, 185, 129, 0.1); padding: 1.5rem; border-left: 4px solid #10b981; border-radius: 0.5rem;">
+                            <h3 style="font-size: 1.125rem; color: #059669; margin-bottom: 0.5rem;">✅ Résultats Disponibles</h3>
+                            <p style="color: #6b7280;">Les résultats des tests de laboratoire sont disponibles. Veuillez les consulter ci-dessous pour décider de la suite.</p>
+                        </div>
+                    `;
+                    actionsHTML = `
+                        <button class="btn btn-success" onclick="approuverCertificat()">
+                            ✅ Approuver et Générer Certificat
+                        </button>
+                        <button class="btn btn-danger" onclick="bloquerDossier()">
+                            ❌ Bloquer le Dossier
+                        </button>
+                    `;
+                    break;
+                    
+                case 'en_attente_signature':
+                    messageHTML = `
+                        <div style="background: rgba(245, 158, 11, 0.1); padding: 1.5rem; border-left: 4px solid #f59e0b; border-radius: 0.5rem;">
+                            <h3 style="font-size: 1.125rem; color: #d97706; margin-bottom: 0.5rem;">✍️ En Attente de Signatures</h3>
+                            <p style="color: #6b7280;">Le certificat prénuptial est en attente de signatures (Médecin, Directeur Général, Administratif).</p>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'termine':
+                    messageHTML = `
+                        <div style="background: rgba(5, 150, 105, 0.1); padding: 1.5rem; border-left: 4px solid #059669; border-radius: 0.5rem;">
+                            <h3 style="font-size: 1.125rem; color: #047857; margin-bottom: 0.5rem;">🎉 Dossier Terminé</h3>
+                            <p style="color: #6b7280;">Le certificat prénuptial a été signé et peut être remis au couple.</p>
+                        </div>
+                    `;
+                    actionsHTML = `
+                        <button class="btn btn-primary" onclick="imprimerCertificat()">
+                            🖨️ Imprimer Certificat
+                        </button>
+                        <button class="btn btn-secondary" onclick="archiverDossier()">
+                            🗃️ Archiver le Dossier
+                        </button>
+                    `;
+                    break;
+                    
+                case 'bloque':
+                    messageHTML = `
+                        <div style="background: rgba(220, 38, 38, 0.1); padding: 1.5rem; border-left: 4px solid #dc2626; border-radius: 0.5rem;">
+                            <h3 style="font-size: 1.125rem; color: #b91c1c; margin-bottom: 0.5rem;">❌ Dossier Bloqué</h3>
+                            <p style="color: #6b7280;">Le dossier a été bloqué en raison de résultats médicaux problématiques. Le mariage ne peut pas être autorisé.</p>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            cardStatut.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: start; gap: 1rem;">
+                    <div style="flex: 1;">
+                        ${messageHTML}
+                    </div>
+                    ${actionsHTML ? `<div style="display: flex; flex-direction: column; gap: 0.5rem;">${actionsHTML}</div>` : ''}
+                </div>
+            `;
+        }
+        
+        // Afficher la timeline
+        function afficherTimeline() {
+            const timeline = document.getElementById('timeline-container');
+            
+            const etapes = [
+                {
+                    titre: 'Création du dossier',
+                    date: dossier.date_creation,
+                    complete: true,
+                    icon: '📝'
+                },
+                {
+                    titre: 'Paiement effectué',
+                    date: dossier.date_paiement,
+                    complete: dossier.statut !== 'en_attente_paiement',
+                    icon: '💰'
+                },
+                {
+                    titre: 'Envoi au laboratoire',
+                    date: dossier.date_envoi_labo,
+                    complete: ['en_attente_labo', 'resultats_disponibles', 'en_attente_signature', 'termine'].includes(dossier.statut),
+                    icon: '🔬'
+                },
+                {
+                    titre: 'Résultats disponibles',
+                    date: dossier.date_resultats,
+                    complete: ['resultats_disponibles', 'en_attente_signature', 'termine'].includes(dossier.statut),
+                    icon: '📊'
+                },
+                {
+                    titre: 'Signatures',
+                    date: dossier.date_signature,
+                    complete: dossier.statut === 'termine',
+                    icon: '✍️'
+                },
+                {
+                    titre: 'Remise du certificat',
+                    date: dossier.date_remise_certificat,
+                    complete: dossier.statut === 'termine',
+                    icon: '🎉'
+                }
+            ];
+            
+            timeline.innerHTML = etapes.map((etape, index) => `
+                <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; position: relative;">
+                    ${index < etapes.length - 1 ? `
+                        <div style="position: absolute; left: 1.25rem; top: 3rem; bottom: -1.5rem; width: 2px; background: ${etape.complete ? '#10b981' : '#e5e7eb'};"></div>
+                    ` : ''}
+                    
+                    <div style="flex-shrink: 0; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: ${etape.complete ? '#10b981' : '#e5e7eb'}; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; z-index: 1;">
+                        ${etape.complete ? etape.icon : '⏳'}
+                    </div>
+                    
+                    <div style="flex: 1; padding-top: 0.25rem;">
+                        <h4 style="font-size: 0.875rem; font-weight: 600; color: ${etape.complete ? '#059669' : '#6b7280'}; margin-bottom: 0.25rem;">
+                            ${etape.titre}
+                        </h4>
+                        <p style="font-size: 0.75rem; color: #9ca3af;">
+                            ${etape.date ? formatDate(etape.date) : 'En attente'}
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Afficher les informations
+        function afficherInformations() {
+            // Homme
+            document.getElementById('info-homme').innerHTML = `
+                <div style="display: grid; gap: 0.75rem;">
+                    <div><strong>Nom complet:</strong> ${dossier.prenom_homme} ${dossier.nom_homme}</div>
+                    <div><strong>Date de naissance:</strong> ${formatDate(dossier.date_naissance_homme)} (${calculerAge(dossier.date_naissance_homme)} ans)</div>
+                    <div><strong>Lieu de naissance:</strong> ${dossier.lieu_naissance_homme || '-'}</div>
+                    <div><strong>Nationalité:</strong> ${dossier.nationalite_homme || '-'}</div>
+                    <div><strong>Religion:</strong> ${dossier.religion_homme || '-'}</div>
+                    <div><strong>Profession:</strong> ${dossier.profession_homme || '-'}</div>
+                    <div><strong>Niveau d'études:</strong> ${dossier.niveau_etudes_homme || '-'}</div>
+                    <div><strong>Condition matrimoniale:</strong> ${dossier.condition_matrimoniale_homme || '-'}</div>
+                    <div><strong>Nombre d'enfants:</strong> ${dossier.nombre_enfants_homme || 0}</div>
+                    <div><strong>Identification:</strong> ${dossier.identification_homme || '-'}</div>
+                </div>
+            `;
+            
+            // Femme
+            document.getElementById('info-femme').innerHTML = `
+                <div style="display: grid; gap: 0.75rem;">
+                    <div><strong>Nom complet:</strong> ${dossier.prenom_femme} ${dossier.nom_femme}</div>
+                    <div><strong>Date de naissance:</strong> ${formatDate(dossier.date_naissance_femme)} (${calculerAge(dossier.date_naissance_femme)} ans)</div>
+                    <div><strong>Lieu de naissance:</strong> ${dossier.lieu_naissance_femme || '-'}</div>
+                    <div><strong>Nationalité:</strong> ${dossier.nationalite_femme || '-'}</div>
+                    <div><strong>Religion:</strong> ${dossier.religion_femme || '-'}</div>
+                    <div><strong>Profession:</strong> ${dossier.profession_femme || '-'}</div>
+                    <div><strong>Niveau d'études:</strong> ${dossier.niveau_etudes_femme || '-'}</div>
+                    <div><strong>Condition matrimoniale:</strong> ${dossier.condition_matrimoniale_femme || '-'}</div>
+                    <div><strong>Nombre d'enfants:</strong> ${dossier.nombre_enfants_femme || 0}</div>
+                    <div><strong>Identification:</strong> ${dossier.identification_femme || '-'}</div>
+                </div>
+            `;
+            
+            // Couple
+            document.getElementById('info-couple').innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem;">
+                    <div><strong>Nature du mariage:</strong> ${dossier.nature_mariage || '-'}</div>
+                    <div><strong>Téléphone:</strong> ${dossier.telephone || '-'}</div>
+                    <div style="grid-column: 1 / -1;"><strong>Adresse:</strong> ${dossier.adresse_conjoints || '-'}</div>
+                    ${dossier.observations ? `<div style="grid-column: 1 / -1;"><strong>Observations:</strong><br>${dossier.observations}</div>` : ''}
+                </div>
+            `;
+        }
+        
+        // Afficher résultats labo si disponibles
+        function afficherResultatsLabo() {
+            if (dossier.statut === 'resultats_disponibles' || dossier.statut === 'en_attente_signature' || dossier.statut === 'termine') {
+                const resultats = demoData.resultatsLabo[dossier.id];
+                if (resultats) {
+                    document.getElementById('card-resultats-labo').style.display = 'block';
+                    
+                    document.getElementById('resultats-labo-content').innerHTML = `
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                            <div>
+                                <h4 style="margin-bottom: 1rem;">👨 Résultats Homme</h4>
+                                ${genererTableauResultats(resultats.homme)}
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom: 1rem;">👩 Résultats Femme</h4>
+                                ${genererTableauResultats(resultats.femme)}
+                            </div>
+                        </div>
+                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                            <p><strong>Date d'analyse:</strong> ${formatDate(resultats.date_analyse)}</p>
+                            <p><strong>Technicien:</strong> ${resultats.technicien}</p>
+                        </div>
+                    `;
+                }
+            }
+        }
+        
+        function genererTableauResultats(resultats) {
+            return `
+                <table style="width: 100%; font-size: 0.875rem;">
+                    <tr><td><strong>VDRL:</strong></td><td>${resultats.vdrl}</td></tr>
+                    <tr><td><strong>Groupe sanguin:</strong></td><td>${resultats.groupe_sanguin}</td></tr>
+                    <tr><td><strong>Glycémie:</strong></td><td>${resultats.glycemie} mg/dL</td></tr>
+                    <tr><td><strong>Sickling Test:</strong></td><td>${resultats.sickling}</td></tr>
+                    <tr><td><strong>ELISA Test:</strong></td><td>${resultats.elisa}</td></tr>
+                    <tr><td><strong>Western Blot:</strong></td><td>${resultats.western_blot}</td></tr>
+                    <tr><td colspan="2"><strong style="color: ${resultats.resultat_global === 'ok' ? '#059669' : '#dc2626'};">
+                        ${resultats.resultat_global === 'ok' ? '✅ Résultats OK' : '❌ Problème détecté'}
+                    </strong></td></tr>
+                </table>
+            `;
+        }
+        
+        // Actions
+        function envoyerAuLabo() {
+            if (confirm('Confirmer l\'envoi du couple au laboratoire ?')) {
+                dossier.statut = 'en_attente_labo';
+                dossier.date_envoi_labo = new Date().toISOString().split('T')[0];
+                sauvegarderDonnees();
+                afficherNotification('✅ Couple envoyé au laboratoire', 'success');
+                location.reload();
+            }
+        }
+        
+        function approuverCertificat() {
+            if (confirm('Approuver et générer le certificat prénuptial ?')) {
+                dossier.statut = 'en_attente_signature';
+                sauvegarderDonnees();
+                afficherNotification('✅ Certificat généré et envoyé pour signatures', 'success');
+                location.reload();
+            }
+        }
+        
+        function bloquerDossier() {
+            if (confirm('ATTENTION: Bloquer définitivement ce dossier ?')) {
+                dossier.statut = 'bloque';
+                sauvegarderDonnees();
+                afficherNotification('❌ Dossier bloqué', 'error');
+                location.reload();
+            }
+        }
+        
+        function imprimerBonLabo() {
+            alert('Fonction d\'impression du bon de laboratoire (à implémenter)');
+        }
+        
+        function imprimerCertificat() {
+            alert('Fonction d\'impression du certificat (à implémenter)');
+        }
+        
+        function archiverDossier() {
+            if (confirm('Archiver ce dossier ?')) {
+                dossier.statut = 'archive';
+                sauvegarderDonnees();
+                afficherNotification('🗃️ Dossier archivé', 'success');
+                location.reload();
+            }
+        }
+        
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            afficherStatut();
+            afficherTimeline();
+            afficherInformations();
+            afficherResultatsLabo();
+        });
+    </script>
+</body>
+</html>
